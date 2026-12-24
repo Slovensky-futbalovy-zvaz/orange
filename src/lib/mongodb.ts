@@ -26,7 +26,14 @@ export async function connectDB() {
   if (!cached.promise) {
     cached.promise = mongoose.connect(MONGODB_URI, { bufferCommands: false });
   }
-  cached.conn = await cached.promise;
+  try {
+    cached.conn = await cached.promise;
+  } catch (err) {
+    // Neúspešný pokus si nepamätáme, inak by inštancia vracala tú istú chybu
+    // aj po obnovení databázy. Ďalšia požiadavka sa pripojí nanovo.
+    cached.promise = null;
+    throw err;
+  }
 
   if (!cached.seeded) {
     cached.seeded = true;

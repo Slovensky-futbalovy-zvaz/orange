@@ -31,6 +31,7 @@ Formát je inšpirovaný [Keep a Changelog](https://keepachangelog.com/en/1.0.0/
 
 ### Opravené
 
+- **„Chyba servera." pri prihlásení po výpadku databázy** — keď MongoDB cluster nebol dostupný (napr. uspatý v Atlase pre neaktivitu), prihlásenie skončilo hláškou „Chyba servera." a v logoch bolo `querySrv ENOTFOUND`. `connectDB()` si neúspešné pripojenie uložil do cache, takže bežiaca inštancia vracala tú istú chybu aj po obnovení databázy, až kým sa nereštartovala. Neúspešný pokus sa už neukladá a ďalšia požiadavka sa pripojí nanovo (`src/lib/mongodb.ts`, test `src/__tests__/lib/mongodb.test.ts`). Uspatý cluster treba v Atlase naďalej obnoviť ručne.
 - **`package-lock.json` je opäť verzovaný** — pôvodný lockfile mal poškodený vnorený záznam `@unrs/resolver-binding-openharmony-arm64` (chýbajúca verzia, transitívne cez `eslint-import-resolver-typescript`), kvôli čomu `npm ci` padal na „Invalid Version" a lockfile sa preto ignoroval. Lockfile bol pregenerovaný od nuly (čistý, `npm ci` prechádza) a odstránený zo `.gitignore` → reprodukovateľné inštalácie.
 - **Testy a Node verzia** — aktualizované zastarané testy `setup.test.ts` a `verify.test.ts` (podľa zakázaného manuálneho setupu a nového POST verify flowu); `npm run test:run` je opäť zelený (30/30). Pridané `engines` (Node ≥18.18) v `package.json` a `.nvmrc` (Node 20).
 - **Správa používateľov — orezaný stĺpec akcií** — rozšírený layout stránky (`max-w-6xl`), pridaná hlavička „Akcie", zabránené zalamovaniu; ikony (znovu odoslať / upraviť / zmazať) sú vždy viditeľné. Ikona úpravy zmenená na ceruzku.
