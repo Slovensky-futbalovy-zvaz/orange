@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Person from "@/models/Person";
 import Invoice from "@/models/Invoice";
+import { requireAdmin } from "@/lib/access";
 
 /**
  * GET /api/codebook/sync-invoices
@@ -13,6 +14,8 @@ import Invoice from "@/models/Invoice";
  * a prepíše department + profileType na aktuálne hodnoty z persons.
  */
 export async function GET() {
+  const access = await requireAdmin();
+  if (!access.ok) return access.response;
   await connectDB();
 
   const persons = await Person.find({}, "serviceIdentification department profileType").lean();

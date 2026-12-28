@@ -4,10 +4,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Person from "@/models/Person";
 import Invoice from "@/models/Invoice";
-import { getCurrentUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/access";
 
 // GET /api/persons/[id]
 export async function GET(_: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const access = await requireAdmin();
+  if (!access.ok) return access.response;
   const params = await props.params;
   await connectDB();
   const person = await Person.findById(params.id).lean();
@@ -18,10 +20,8 @@ export async function GET(_: NextRequest, props: { params: Promise<{ id: string 
 // PUT /api/persons/[id]
 export async function PUT(req: NextRequest, props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
-  const me = await getCurrentUser();
-  if (!me || me.role !== "admin") {
-    return NextResponse.json({ error: "Prístup zamietnutý." }, { status: 403 });
-  }
+  const access = await requireAdmin();
+  if (!access.ok) return access.response;
   await connectDB();
   const body = await req.json();
   if (body.serviceIdentification) {
@@ -54,10 +54,8 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
 // DELETE /api/persons/[id]  (soft delete)
 export async function DELETE(_: NextRequest, props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
-  const me = await getCurrentUser();
-  if (!me || me.role !== "admin") {
-    return NextResponse.json({ error: "Prístup zamietnutý." }, { status: 403 });
-  }
+  const access = await requireAdmin();
+  if (!access.ok) return access.response;
   await connectDB();
   await Person.findByIdAndUpdate(params.id, { personActive: false });
   return NextResponse.json({ ok: true });

@@ -3,9 +3,12 @@ export const runtime = "nodejs";
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Codebook from "@/models/Codebook";
+import { requireAdmin } from "@/lib/access";
 
 // GET /api/codebook?type=profileType|department
 export async function GET(req: NextRequest) {
+  const access = await requireAdmin();
+  if (!access.ok) return access.response;
   await connectDB();
   const type = req.nextUrl.searchParams.get("type");
   if (!type) return NextResponse.json({ error: "type is required" }, { status: 400 });
@@ -16,6 +19,8 @@ export async function GET(req: NextRequest) {
 
 // POST /api/codebook  { type, value }
 export async function POST(req: NextRequest) {
+  const access = await requireAdmin();
+  if (!access.ok) return access.response;
   await connectDB();
   const body = await req.json();
   const { type, value } = body;

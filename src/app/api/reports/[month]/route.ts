@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Invoice from "@/models/Invoice";
 import MonthlyImport from "@/models/MonthlyImport";
+import { requireCompanyScope } from "@/lib/access";
 
 // GET /api/reports/[month]?filter=overTheLimit|all&department=...&cn=...
 export async function GET(req: NextRequest, props: { params: Promise<{ month: string }> }) {
@@ -15,7 +16,9 @@ export async function GET(req: NextRequest, props: { params: Promise<{ month: st
   const [invoiceYear, invoiceMonth] = params.month.split("-");
 
   const baseQuery: Record<string, unknown> = { invoiceYear, invoiceMonth };
-  if (cn) baseQuery.cn = cn;
+  const access = await requireCompanyScope(cn);
+  if (!access.ok) return access.response;
+  Object.assign(baseQuery, access.scope);
 
   const query: Record<string, unknown> = { ...baseQuery };
   if (filter === "nadlimit") query.overTheLimit = { $gt: 0 };
@@ -23,7 +26,7 @@ export async function GET(req: NextRequest, props: { params: Promise<{ month: st
 
   const [invoices, summary] = await Promise.all([
     Invoice.find(query).sort({ overTheLimit: -1, celkovaCena: -1 }).lean(),
-    MonthlyImport.findOne(cn ? { cn, invoiceYear, invoiceMonth } : { invoiceYear, invoiceMonth }).lean(),
+    MonthlyImport.findOne({ ...access.scope, invoiceYear, invoiceMonth }).lean(),
   ]);
 
   const departments = await Invoice.distinct("department", baseQuery);

@@ -6,6 +6,7 @@ import { connectDB } from "@/lib/mongodb";
 import MonthlyImport from "@/models/MonthlyImport";
 import Invoice from "@/models/Invoice";
 import CompanyInvoice from "@/models/CompanyInvoice";
+import { requireCompanyScope } from "@/lib/access";
 
 function buildMonthRange(from: string, to: string): string[] {
   const months: string[] = [];
@@ -30,7 +31,9 @@ export async function GET(req: NextRequest) {
   const monthFrom = req.nextUrl.searchParams.get("monthFrom") || "01";
   const monthTo = req.nextUrl.searchParams.get("monthTo") || "12";
 
-  const matchCn = cn ? { cn } : {};
+  const access = await requireCompanyScope(cn);
+  if (!access.ok) return access.response;
+  const matchCn = access.scope;
 
   // --- Build period match ---
   let periodMatch: Record<string, unknown>;

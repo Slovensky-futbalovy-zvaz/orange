@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import MonthlyImport from "@/models/MonthlyImport";
 import Company from "@/models/Company";
+import { requireCompanyScope } from "@/lib/access";
 
 // GET /api/reports?cn=optional
 // Vracia zoznam mesiacov s názvom spoločnosti pre každý záznam
@@ -12,6 +13,8 @@ export async function GET(req: NextRequest) {
   await connectDB();
 
   const cn = req.nextUrl.searchParams.get("cn") || "";
+  const access = await requireCompanyScope(cn);
+  if (!access.ok) return access.response;
 
   // Načítaj spoločnosti pre lookup
   const companies = await Company.find().lean() as unknown as Array<{ cn: string; companyName: string }>;
@@ -42,6 +45,7 @@ export async function GET(req: NextRequest) {
   } else {
     // Všetky spoločnosti — jeden záznam na (cn, mesiac), zoradené podľa mesiaca
     const months = await MonthlyImport.aggregate([
+      { $match: access.scope },
       {
         $group: {
           _id: { cn: "$cn", invoiceYear: "$invoiceYear", invoiceMonth: "$invoiceMonth" },

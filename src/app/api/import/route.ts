@@ -7,6 +7,7 @@ import Invoice from "@/models/Invoice";
 import MonthlyImport from "@/models/MonthlyImport";
 import CompanyInvoice from "@/models/CompanyInvoice";
 import { parseStringPromise } from "xml2js";
+import { requireAdmin } from "@/lib/access";
 
 function parseEurPrice(s: string | undefined | null): number {
   if (!s || s === "null") return 0;
@@ -54,6 +55,8 @@ function parseDetails(inv: any) {
 
 // POST /api/import  — body: FormData with file
 export async function POST(req: NextRequest) {
+  const access = await requireAdmin();
+  if (!access.ok) return access.response;
   try {
     await connectDB();
 
