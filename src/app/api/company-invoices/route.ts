@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import CompanyInvoice from "@/models/CompanyInvoice";
 import Company from "@/models/Company";
+import { requireCompanyScope } from "@/lib/access";
 
 function buildMonthRange(from: string, to: string): string[] {
   const months: string[] = [];
@@ -27,6 +28,8 @@ export async function GET(req: NextRequest) {
   await connectDB();
 
   const cn = req.nextUrl.searchParams.get("cn") || "";
+  const access = await requireCompanyScope(cn);
+  if (!access.ok) return access.response;
   const year = req.nextUrl.searchParams.get("year") || "";
   const monthFrom = req.nextUrl.searchParams.get("monthFrom") || "01";
   const monthTo = req.nextUrl.searchParams.get("monthTo") || "12";
@@ -43,7 +46,7 @@ export async function GET(req: NextRequest) {
     invoiceMonth: { $in: months },
     invoiceType: "ANNEX",
     userName: { $in: ["", null] },
-    ...(cn ? { cn } : {}),
+    ...access.scope,
   };
 
   // Company name lookup

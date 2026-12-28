@@ -3,6 +3,7 @@ export const runtime = "nodejs";
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Person from "@/models/Person";
+import { requireAdmin } from "@/lib/access";
 
 function normalizeServiceId(raw: string): string {
   let s = raw.trim();
@@ -14,6 +15,8 @@ function normalizeServiceId(raw: string): string {
 
 // GET /api/persons?department=...&cn=...
 export async function GET(req: NextRequest) {
+  const access = await requireAdmin();
+  if (!access.ok) return access.response;
   await connectDB();
   const { searchParams } = new URL(req.url);
   const department = searchParams.get("department") || null;
@@ -27,6 +30,8 @@ export async function GET(req: NextRequest) {
 
 // POST /api/persons — vytvorenie alebo bulk import
 export async function POST(req: NextRequest) {
+  const access = await requireAdmin();
+  if (!access.ok) return access.response;
   await connectDB();
   const body = await req.json();
 

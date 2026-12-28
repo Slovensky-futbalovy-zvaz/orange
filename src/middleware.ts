@@ -45,7 +45,8 @@ export async function middleware(request: NextRequest) {
       "/people",
       "/import",
       "/codebook",
-      "/api/people",
+      "/api/persons",
+      "/api/import",
       "/api/codebook",
     ];
     if (ADMIN_PREFIXES.some((p) => pathname.startsWith(p))) {

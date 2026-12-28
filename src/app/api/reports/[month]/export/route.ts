@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Invoice from "@/models/Invoice";
 import * as XLSX from "xlsx";
+import { requireCompanyScope } from "@/lib/access";
 
 // GET /api/reports/[month]/export?filter=nadlimit|all&cn=&department=&search=
 export async function GET(req: NextRequest, props: { params: Promise<{ month: string }> }) {
@@ -18,7 +19,9 @@ export async function GET(req: NextRequest, props: { params: Promise<{ month: st
   const [invoiceYear, invoiceMonth] = params.month.split("-");
 
   const query: Record<string, unknown> = { invoiceYear, invoiceMonth };
-  if (cn)         query.cn         = cn;
+  const access = await requireCompanyScope(cn);
+  if (!access.ok) return access.response;
+  Object.assign(query, access.scope);
   if (filter === "nadlimit") query.overTheLimit = { $gt: 0 };
   if (department) query.department = department;
 

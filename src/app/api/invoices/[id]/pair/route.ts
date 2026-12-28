@@ -4,10 +4,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Invoice from "@/models/Invoice";
 import Person from "@/models/Person";
+import { requireAdmin } from "@/lib/access";
 
 // PATCH /api/invoices/[id]/pair
 // Body: { personName, department, profileType, monthlyServiceLimit }
 export async function PATCH(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const access = await requireAdmin();
+  if (!access.ok) return access.response;
   const params = await props.params;
   await connectDB();
 

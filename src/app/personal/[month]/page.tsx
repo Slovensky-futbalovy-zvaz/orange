@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useMemo } from "react";
 import { useParams } from "next/navigation";
+import { useAuth } from "@/contexts/AuthContext";
 import { Download, ChevronDown, ChevronUp, AlertTriangle, ChevronsUpDown, Search, X, UserPlus, Pencil } from "lucide-react";
 import { CustomSelect } from "@/components/CustomSelect";
 import { SelectField } from "@/components/SelectField";
@@ -49,6 +50,8 @@ const EMPTY_PAIR: PairForm = { personName: "", department: "", profileType: "", 
 
 export default function ReportPage() {
   const params = useParams<{ month: string }>();
+  const { user } = useAuth();
+  const isAdmin = user?.role === "admin";
   const { selectedCn, companies } = useCompany();
   const { values: departments_cb } = useCodebook("department");
   const { values: profileTypes } = useCodebook("profileType");
@@ -456,7 +459,7 @@ export default function ReportPage() {
                         {inv.personName || (
                           <span className="text-gray-400 italic">Nespárované</span>
                         )}
-                        {!inv.personName ? (
+                        {isAdmin && (!inv.personName ? (
                           <button
                             onClick={(e) => openPair(inv, e)}
                             className="inline-flex items-center gap-1 text-xs text-orange-600 hover:text-orange-700 bg-orange-50 hover:bg-orange-100 px-2 py-0.5 rounded-full border border-orange-200 transition-colors"
@@ -471,7 +474,7 @@ export default function ReportPage() {
                           >
                             <Pencil size={13} />
                           </button>
-                        )}
+                        ))}
                       </div>
                       <div className="text-xs text-gray-400">
                         {inv.serviceIdentification} · {inv.userName}

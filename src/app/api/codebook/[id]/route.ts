@@ -5,10 +5,13 @@ import { connectDB } from "@/lib/mongodb";
 import Codebook from "@/models/Codebook";
 import Person from "@/models/Person";
 import Invoice from "@/models/Invoice";
+import { requireAdmin } from "@/lib/access";
 
 // PUT /api/codebook/[id]  { value: "nová hodnota" }
 // Kaskádový update: zároveň prepíše zodpovedajúce pole vo všetkých persons
 export async function PUT(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const access = await requireAdmin();
+  if (!access.ok) return access.response;
   const params = await props.params;
   await connectDB();
   const { value } = await req.json();
@@ -57,6 +60,8 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
 
 // DELETE /api/codebook/[id]
 export async function DELETE(_req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const access = await requireAdmin();
+  if (!access.ok) return access.response;
   const params = await props.params;
   await connectDB();
   await Codebook.findByIdAndDelete(params.id);

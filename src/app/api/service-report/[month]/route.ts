@@ -3,6 +3,7 @@ export const runtime = "nodejs";
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import CompanyInvoice from "@/models/CompanyInvoice";
+import { requireCompanyScope } from "@/lib/access";
 
 // GET /api/service-report/[month]?cn=
 // Vracia MAIN-CONS záznamy pre daný mesiac (štandardné firemné služby)
@@ -12,7 +13,9 @@ export async function GET(_req: NextRequest, props: { params: Promise<{ month: s
 
   const [invoiceYear, invoiceMonth] = params.month.split("-");
   const cn = _req.nextUrl.searchParams.get("cn") || "";
-  const cnMatch = cn ? { cn } : {};
+  const access = await requireCompanyScope(cn);
+  if (!access.ok) return access.response;
+  const cnMatch = access.scope;
 
   const items = await CompanyInvoice.find({
     ...cnMatch,
