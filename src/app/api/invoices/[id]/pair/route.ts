@@ -7,7 +7,8 @@ import Person from "@/models/Person";
 
 // PATCH /api/invoices/[id]/pair
 // Body: { personName, department, profileType, monthlyServiceLimit }
-export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   await connectDB();
 
   const { personName, department, profileType, monthlyServiceLimit } = await req.json();

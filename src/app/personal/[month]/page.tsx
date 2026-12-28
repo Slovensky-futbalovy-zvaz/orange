@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useMemo } from "react";
+import { useParams } from "next/navigation";
 import { Download, ChevronDown, ChevronUp, AlertTriangle, ChevronsUpDown, Search, X, UserPlus, Pencil } from "lucide-react";
 import { CustomSelect } from "@/components/CustomSelect";
 import { SelectField } from "@/components/SelectField";
@@ -46,7 +47,8 @@ type SortDir = "asc" | "desc";
 
 const EMPTY_PAIR: PairForm = { personName: "", department: "", profileType: "", monthlyServiceLimit: "20" };
 
-export default function ReportPage({ params }: { params: { month: string } }) {
+export default function ReportPage() {
+  const params = useParams<{ month: string }>();
   const { selectedCn, companies } = useCompany();
   const { values: departments_cb } = useCodebook("department");
   const { values: profileTypes } = useCodebook("profileType");

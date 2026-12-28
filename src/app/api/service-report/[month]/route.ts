@@ -6,7 +6,8 @@ import CompanyInvoice from "@/models/CompanyInvoice";
 
 // GET /api/service-report/[month]?cn=
 // Vracia MAIN-CONS záznamy pre daný mesiac (štandardné firemné služby)
-export async function GET(_req: NextRequest, { params }: { params: { month: string } }) {
+export async function GET(_req: NextRequest, props: { params: Promise<{ month: string }> }) {
+  const params = await props.params;
   await connectDB();
 
   const [invoiceYear, invoiceMonth] = params.month.split("-");

@@ -5,7 +5,8 @@ import { connectDB } from "@/lib/mongodb";
 import Company from "@/models/Company";
 
 // PUT /api/companies/[id]
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   await connectDB();
   const body = await req.json();
   const company = await Company.findByIdAndUpdate(params.id, body, { new: true });
@@ -14,7 +15,8 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 }
 
 // DELETE /api/companies/[id]
-export async function DELETE(_: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(_: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   await connectDB();
   await Company.findByIdAndDelete(params.id);
   return NextResponse.json({ ok: true });

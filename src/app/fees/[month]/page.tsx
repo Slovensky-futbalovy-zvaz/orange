@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { ChevronDown, ChevronUp, Building2 } from "lucide-react";
 import { formatEur } from "@/lib/format";
 import { SignalBars } from "@/components/SignalBars";
@@ -123,7 +123,8 @@ function Section({
   );
 }
 
-export default function SpolocnostDetailPage({ params }: { params: { month: string } }) {
+export default function SpolocnostDetailPage() {
+  const params = useParams<{ month: string }>();
   const [data, setData] = useState<ReportData | null>(null);
   const [loading, setLoading] = useState(true);
   const searchParams = useSearchParams();

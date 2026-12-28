@@ -17,7 +17,7 @@ Projekt bol vyvinutý v spolupráci so **Slovenským futbalovým zväzom (SFZ)**
 
 ## Stack
 
-- **Frontend/Backend:** Next.js 14 (App Router, TypeScript)
+- **Frontend/Backend:** Next.js 15 (App Router, TypeScript)
 - **Databáza:** MongoDB (Mongoose)
 - **Auth:** Passwordless (magic link), JWT v httpOnly cookie, Ecomail.cz na emaily
 - **UI:** Tailwind CSS, Recharts, Lucide, CSS custom properties

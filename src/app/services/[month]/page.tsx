@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { ChevronDown, ChevronUp, Layers } from "lucide-react";
 import { formatEur } from "@/lib/format";
 import { SignalBars } from "@/components/SignalBars";
@@ -27,7 +27,8 @@ interface ReportData {
   total: number;
 }
 
-export default function ServiceDetailPage({ params }: { params: { month: string } }) {
+export default function ServiceDetailPage() {
+  const params = useParams<{ month: string }>();
   const [data, setData]     = useState<ReportData | null>(null);
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());

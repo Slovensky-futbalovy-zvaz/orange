@@ -8,7 +8,8 @@ import Invoice from "@/models/Invoice";
 
 // PUT /api/codebook/[id]  { value: "nová hodnota" }
 // Kaskádový update: zároveň prepíše zodpovedajúce pole vo všetkých persons
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   await connectDB();
   const { value } = await req.json();
   if (!value?.trim()) {
@@ -55,7 +56,8 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 }
 
 // DELETE /api/codebook/[id]
-export async function DELETE(_req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(_req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   await connectDB();
   await Codebook.findByIdAndDelete(params.id);
   return NextResponse.json({ ok: true });

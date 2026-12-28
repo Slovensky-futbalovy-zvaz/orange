@@ -33,7 +33,7 @@ export async function verifyJWT(token: string): Promise<JWTPayload | null> {
 /** Získa aktuálneho prihláseného používateľa zo serverovej cookie */
 export async function getCurrentUser(): Promise<IUser | null> {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const token = cookieStore.get(AUTH_COOKIE)?.value;
     if (!token) return null;
 

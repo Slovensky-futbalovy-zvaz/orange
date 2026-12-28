@@ -6,7 +6,8 @@ import CompanyInvoice from "@/models/CompanyInvoice";
 
 // GET /api/company-report/[month]
 // Vracia len ANNEX záznamy — MAIN-CONS je len súmar tých istých dát, vylučujeme ho.
-export async function GET(_req: NextRequest, { params }: { params: { month: string } }) {
+export async function GET(_req: NextRequest, props: { params: Promise<{ month: string }> }) {
+  const params = await props.params;
   await connectDB();
 
   const [invoiceYear, invoiceMonth] = params.month.split("-");
