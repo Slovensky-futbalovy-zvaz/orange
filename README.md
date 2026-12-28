@@ -70,7 +70,7 @@ Téma sa prepína atribútom `data-dir` na `<html>`:
 
 ### Požiadavky
 
-- **Node.js 18+** (odporúčané 20 LTS) a npm
+- **Node.js 20.19+** a npm
 - **MongoDB** — MongoDB Atlas (free tier stačí) alebo lokálna inštancia
 - **Ecomail.cz** účet s overenou odosielacou doménou (na magic-link emaily)
 

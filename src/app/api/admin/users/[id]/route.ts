@@ -34,7 +34,7 @@ export async function PATCH(
     const user = await User.findByIdAndUpdate(
       params.id,
       { $set: update },
-      { new: true, select: "-magicToken -magicTokenExpiry" }
+      { returnDocument: "after", select: "-magicToken -magicTokenExpiry" }
     );
 
     if (!user) {

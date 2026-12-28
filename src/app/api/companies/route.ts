@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
   const company = await Company.findOneAndUpdate(
     { cn },
     { cn, companyName },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
   return NextResponse.json(company);
 }

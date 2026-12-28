@@ -12,7 +12,7 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
   const params = await props.params;
   await connectDB();
   const body = await req.json();
-  const company = await Company.findByIdAndUpdate(params.id, body, { new: true });
+  const company = await Company.findByIdAndUpdate(params.id, body, { returnDocument: "after" });
   if (!company) return NextResponse.json({ error: "Nenájdené" }, { status: 404 });
   return NextResponse.json(company);
 }
