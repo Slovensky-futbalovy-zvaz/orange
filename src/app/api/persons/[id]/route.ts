@@ -7,7 +7,8 @@ import Invoice from "@/models/Invoice";
 import { getCurrentUser } from "@/lib/auth";
 
 // GET /api/persons/[id]
-export async function GET(_: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(_: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   await connectDB();
   const person = await Person.findById(params.id).lean();
   if (!person) return NextResponse.json({ error: "Nenájdené" }, { status: 404 });
@@ -15,7 +16,8 @@ export async function GET(_: NextRequest, { params }: { params: { id: string } }
 }
 
 // PUT /api/persons/[id]
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const me = await getCurrentUser();
   if (!me || me.role !== "admin") {
     return NextResponse.json({ error: "Prístup zamietnutý." }, { status: 403 });
@@ -50,7 +52,8 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 }
 
 // DELETE /api/persons/[id]  (soft delete)
-export async function DELETE(_: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(_: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const me = await getCurrentUser();
   if (!me || me.role !== "admin") {
     return NextResponse.json({ error: "Prístup zamietnutý." }, { status: 403 });

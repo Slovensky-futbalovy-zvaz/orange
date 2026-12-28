@@ -7,8 +7,9 @@ import { sendInvitation } from "@/lib/email";
 /** Znovu odošle žiadosť o aktiváciu (pozvánku) s novým tokenom — len admin. */
 export async function POST(
   _req: NextRequest,
-  { params }: { params: { id: string } }
+  props: { params: Promise<{ id: string }> }
 ) {
+  const params = await props.params;
   try {
     const me = await getCurrentUser();
     if (!me || me.role !== "admin") {

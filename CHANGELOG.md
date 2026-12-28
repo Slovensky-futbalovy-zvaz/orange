@@ -19,6 +19,7 @@ Formát je inšpirovaný [Keep a Changelog](https://keepachangelog.com/en/1.0.0/
 
 ### Zmenené
 
+- **Next.js 15.5.31** (predtým 14.2.5) — verzia 14 už nedostáva bezpečnostné opravy. Kód upravený podľa novej verzie: `params` a `cookies()` sa čítajú asynchrónne, stránky s mesiacom v adrese používajú `useParams()`, `serverExternalPackages` v `next.config.js`. Správanie aplikácie sa nemení.
 - **`src/components/Sidebar.tsx`** — voľbu „Všetky spoločnosti" vo vyberači vidí už len Správca (mýlila bežných používateľov). Pridaná položka menu „Komplexný prehľad" (pre Správcu alebo používateľa s príznakom). Prepínač šablón prerobený na riadok „Šablóna · {názov}" s farebným štvorčekom a rozbaľovacím menu (namiesto štyroch farebných bodiek).
 - **`src/contexts/CompanyContext.tsx`** — bežnému používateľovi sa vždy vyberie konkrétna firma (nikdy nezostane na implicitnom „všetky"); výber je role-aware a počká na načítanie auth.
 - **`/api/auth/me`, `AuthContext`, `/api/admin/users`** — doplnené pole `complexOverview`.

@@ -4,7 +4,8 @@ import Invoice from "@/models/Invoice";
 import MonthlyImport from "@/models/MonthlyImport";
 
 // GET /api/reports/[month]?filter=overTheLimit|all&department=...&cn=...
-export async function GET(req: NextRequest, { params }: { params: { month: string } }) {
+export async function GET(req: NextRequest, props: { params: Promise<{ month: string }> }) {
+  const params = await props.params;
   await connectDB();
   const { searchParams } = new URL(req.url);
   const filter = searchParams.get("filter") || "all";

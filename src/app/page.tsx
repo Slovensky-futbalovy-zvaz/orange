@@ -23,7 +23,7 @@ const CONTACT_EMAIL = process.env.REPLY_TO_EMAIL ?? "";
 
 export default async function RootPage() {
   // Redirect logged-in users straight to the app
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const token = cookieStore.get(AUTH_COOKIE)?.value;
 
   let loggedIn = false;

@@ -6,7 +6,8 @@ import Invoice from "@/models/Invoice";
 import * as XLSX from "xlsx";
 
 // GET /api/reports/[month]/export?filter=nadlimit|all&cn=&department=&search=
-export async function GET(req: NextRequest, { params }: { params: { month: string } }) {
+export async function GET(req: NextRequest, props: { params: Promise<{ month: string }> }) {
+  const params = await props.params;
   await connectDB();
   const { searchParams } = new URL(req.url);
   const filter     = searchParams.get("filter")     || "nadlimit";

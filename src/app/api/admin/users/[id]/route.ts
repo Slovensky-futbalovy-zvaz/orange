@@ -6,8 +6,9 @@ import { getCurrentUser } from "@/lib/auth";
 /** Aktualizácia používateľa — role, spoločnosti (len admin) */
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  props: { params: Promise<{ id: string }> }
 ) {
+  const params = await props.params;
   try {
     const me = await getCurrentUser();
     if (!me || me.role !== "admin") {
@@ -52,8 +53,9 @@ export async function PATCH(
 /** Zmazanie používateľa (len admin, nemôže zmazať sám seba) */
 export async function DELETE(
   _req: NextRequest,
-  { params }: { params: { id: string } }
+  props: { params: Promise<{ id: string }> }
 ) {
+  const params = await props.params;
   try {
     const me = await getCurrentUser();
     if (!me || me.role !== "admin") {
