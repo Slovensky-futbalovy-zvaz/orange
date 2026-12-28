@@ -30,7 +30,7 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
       .replace(/^\+421/, "0")
       .replace(/^421/, "0");
   }
-  const person = await Person.findByIdAndUpdate(params.id, body, { new: true });
+  const person = await Person.findByIdAndUpdate(params.id, body, { returnDocument: "after" });
   if (!person) return NextResponse.json({ error: "Nenájdené" }, { status: 404 });
 
   // Cascade: update invoices for changed fields

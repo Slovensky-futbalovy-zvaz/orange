@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
       const doc = await Person.findOneAndUpdate(
         { serviceIdentification },
         { ...p, serviceIdentification, personActive: true },
-        { upsert: true, new: true }
+        { upsert: true, returnDocument: "after" }
       );
       results.push(doc);
     }
@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
   const person = await Person.findOneAndUpdate(
     { serviceIdentification },
     { personName, serviceIdentification, department, profileType, monthlyServiceLimit, personActive: true },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
   return NextResponse.json(person);
 }

@@ -33,7 +33,7 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
       monthlyServiceLimit: Number(monthlyServiceLimit) || 20,
       personActive: true,
     },
-    { upsert: true, new: true, setDefaultsOnInsert: true }
+    { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
   );
 
   // Aktualizuj VŠETKY faktúry pre toto číslo (naprieč mesiacmi)
@@ -52,7 +52,9 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
           },
         },
       },
-    ]
+    ],
+    // Mongoose 9 vyžaduje pri aktualizácii zapísanej ako pipeline výslovný súhlas.
+    { updatePipeline: true }
   );
 
   return NextResponse.json({ ok: true, person });

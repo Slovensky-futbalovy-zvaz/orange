@@ -36,7 +36,7 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
     const item = await Codebook.findByIdAndUpdate(
       params.id,
       { value: newValue },
-      { new: true }
+      { returnDocument: "after" }
     );
 
     // 2. Kaskádový update — prepíš starú hodnotu na novú vo všetkých kolekciách
