@@ -19,6 +19,7 @@ Formát je inšpirovaný [Keep a Changelog](https://keepachangelog.com/en/1.0.0/
 
 ### Zmenené
 
+- **Bezpečnostná aktualizácia knižnice na Excel** — `xlsx` 0.18.5 → 0.20.3. Autor nové verzie vydáva iba na `cdn.sheetjs.com`, nie v npm, preto je v `package.json` priama adresa. Import osôb ani export sa nemenia, pribudol test oboch.
 - **Bezpečnostná aktualizácia testovacích nástrojov** — `vitest` a `@vitest/coverage-v8` 1.6.1 → 4.1.12, `vite` 5.4.21 → 7.3.8 (po novom priamo v `package.json`), `tinypool` odpadol. Knižnice, s ktorými aplikácia beží, sa nemenia. `vitest` 5 vyžaduje typy Node.js 22, projekt používa 20. `package-lock.json` je opäť úplný, `npm ci` prejde.
 - **Mongoose 9 a ovládač MongoDB 7.9** (z 8.24 a 6.20) — bezpečnostná aktualizácia ovládača. Kód upravený iba tam, kde to nová verzia vyžaduje: párovanie čísla nastavuje `updatePipeline: true` a namiesto zastaranej voľby `new: true` sa používa `returnDocument: "after"`. Minimálna verzia Node.js je 20.19.
 - **Menšie aktualizácie knižníc** v jednom PR namiesto deviatich: `jose`, `dayjs`, `autoprefixer`, `postcss`, `nanoid`, `source-map-js`, `cross-spawn`, `js-yaml`, `brace-expansion`, `postcss-selector-parser`, `browserslist`, `baseline-browser-mapping`. Bez zmeny správania.
